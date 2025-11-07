@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Phishing Farkındalık Eğitimi ve Simülasyon Sonuç Raporu</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <img class="logo" src="logo.png" alt="Şirket Logosu (placeholder)">
+    <div class="meta">
+      <h1>Phishing Farkındalık Eğitimi ve Simülasyon Sonuç Raporu</h1>
+      <div class="sub">Döküman No: IT-SEC-TRN-2025-01 &nbsp;•&nbsp; Sürüm: 1.0 &nbsp;•&nbsp; Tarih: 02 Ocak 2026</div>
+      <div class="sub">Kapsam: 100 e-posta kullanıcısı — Office 365 Outlook</div>
+    </div>
+    <span class="badge" title="ISO 27001 A.7.2.2 uyum kaydı">ISO 27001 A.7.2.2</span>
+  </header>
+
+  <div class="btns">
+    <button onclick="window.print()">PDF'e Yazdır</button>
+    <button class="secondary" onclick="toggleAnon()">İsimleri Anonimleştir / Geri Al</button>
+    <button class="secondary" onclick="fillExample()">Örnek verileri yükle</button>
+  </div>
+
+  <!-- Özet KPI'lar -->
+  <section class="card">
+    <h2>Özet Göstergeler</h2>
+    <div class="kpi">
+      <div class="box">
+        <div class="label">Eğitim Katılım</div>
+        <div class="val" id="kpi_attend">%100</div>
+        <div class="progress" aria-label="Eğitim katılım oranı"><i style="width:100%"></i></div>
+        <div class="caption">Hedef: %100</div>
+      </div>
+      <div class="box">
+        <div class="label">Tıklama Oranı (son simülasyon)</div>
+        <div class="val" id="kpi_click">%21</div>
+        <span class="pill bad">Hedef: &lt; %10</span>
+      </div>
+      <div class="box">
+        <div class="label">Raporlama Oranı</div>
+        <div class="val" id="kpi_report">%15</div>
+        <span class="pill warn">Hedef: &gt; %30</span>
+      </div>
+      <div class="box">
+        <div class="label">Tekrarlayan Tıklayıcı</div>
+        <div class="val" id="kpi_repeat">10 kişi</div>
+        <span class="pill warn">Takip gerekli</span>
+      </div>
+    </div>
+  </section>
+
+  <div class="grid cols-2" style="margin-top:16px">
+    <!-- Eğitim Özeti -->
+    <section class="card">
+      <h2>3. Eğitim Özeti</h2>
+      <table class="table" id="eduTable">
+        <thead>
+          <tr>
+            <th>Eğitim Başlığı</th><th>Tarih</th><th>Katılımcı</th><th>Katılım Oranı</th><th>Tür</th><th>Eğitimci</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Phishing Farkındalık Temel Eğitimi</td>
+            <td>25 Kasım 2025</td>
+            <td>100</td>
+            <td>%100</td>
+            <td>Yüz Yüze</td>
+            <td>IT Güvenlik Uzmanı – A.B.</td>
+          </tr>
+        </tbody>
+      </table>
+      <p class="muted caption">İçerik: phishing türleri, kontrol adımları, raporlama (“Report Phishing” butonu), vaka analizi.</p>
+    </section>
+
+    <!-- Simülasyon Grafikleri -->
+    <section class="card">
+      <h2>4. Simülasyon Özeti (Grafik)</h2>
+      <canvas id="chart" aria-label="Simülasyon sonuç grafiği" role="img"></canvas>
+      <p class="caption">Test #1 ve Test #2 için tıklama (%) ve raporlama (%) karşılaştırması.</p>
+    </section>
+  </div>
+
+  <!-- Simülasyon Tablosu -->
+  <section class="card" style="margin-top:16px">
+    <h2>4. Simülasyon Detayı</h2>
+    <table class="table" id="simTable">
+      <thead>
+        <tr>
+          <th>Simülasyon Adı</th><th>Tarih</th><th>Katılımcı</th><th>Tıklama</th><th>Raporlama</th><th>Araç</th><th>Senaryo</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="hl">
+          <td>Test #1 – IT Destek Maili</td><td>01–05 Aralık 2025</td><td>100</td><td>%32</td><td>%8</td><td>Attack Simulation</td><td>Sahte parola sıfırlama</td>
+        </tr>
+        <tr>
+          <td>Test #2 – Fatura Maili</td><td>08–12 Aralık 2025</td><td>100</td><td>%21</td><td>%15</td><td>Gophish</td><td>Fatura eki/bağlantısı</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- Değerlendirme -->
+  <section class="card">
+    <h2>5. Sonuçların Değerlendirmesi</h2>
+    <ul>
+      <li>İlk simülasyonda <strong>%32</strong> tıklama ve <strong>%8</strong> raporlama; ikinci simülasyonda <strong>%21</strong> tıklama ve <strong>%15</strong> raporlama görüldü.</li>
+      <li>Eğitim sonrası farkındalıkta anlamlı artış var; raporlama kültürü geliştirilmelidir.</li>
+      <li><strong>10 kişi</strong> iki testte de tıkladı → hedefli mini eğitim & bireysel geri bildirim planlandı.</li>
+    </ul>
+  </section>
+
+  <!-- CAPA -->
+  <section class="card">
+    <h2>6. Düzeltici ve Önleyici Faaliyetler (CAPA)</h2>
+    <table class="table" id="capaTable">
+      <thead>
+        <tr><th>Faaliyet No</th><th>Açıklama</th><th>Sorumlu</th><th>Termin</th><th>Durum</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>CAPA-001</td><td>Riskli kullanıcılar için 15 dk mini eğitim</td><td>IT</td><td>10 Ocak 2026</td><td>Planlandı</td>
+        </tr>
+        <tr>
+          <td>CAPA-002</td><td>Outlook "Report Phishing" eklentisinin zorunlu dağıtımı</td><td>IT</td><td>15 Ocak 2026</td><td>Devam ediyor</td>
+        </tr>
+        <tr>
+          <td>CAPA-003</td><td>3 ay sonra ikinci simülasyon tekrarı</td><td>IT + İK</td><td>15 Mart 2026</td><td>Planlandı</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- Katılımcı listesi (örnekli ve anonimleştirilebilir) -->
+  <section class="card">
+    <h2>Ek-1: Eğitim Katılım Listesi (Örnek)</h2>
+    <table class="table" id="people">
+      <thead><tr><th>Ad Soyad</th><th>Birim</th><th>Katılım</th><th>Not</th></tr></thead>
+      <tbody>
+        <tr><td data-name>Ayşe K.</td><td>Finans</td><td>Katıldı</td><td>-</td></tr>
+        <tr><td data-name>Mehmet D.</td><td>Satış</td><td>Katıldı</td><td>-</td></tr>
+        <tr><td data-name>Elif T.</td><td>Operasyon</td><td>Telafi</td><td>Geç katılım</td></tr>
+      </tbody>
+    </table>
+    <p class="caption">Not: Bu tablo İK kayıtlarıyla eşleştirilip imza sayfası olarak yazdırılabilir.</p>
+  </section>
+
+  <!-- ISO ve İmzalar -->
+  <section class="card">
+    <h2>ISO Uyum Notu</h2>
+    <p class="muted">
+      Bu rapor ISO/IEC 27001 <strong>A.7.2.2 Bilgi Güvenliği Farkındalık, Eğitim ve Öğretim</strong> kontrolü kapsamında
+      gerçekleştirilen faaliyetlerin kayıt altına alınmasını sağlar. Ayrıca Madde <strong>7.2 (Yeterlilik)</strong> ve
+      <strong>A.16 (Olay Yönetimi)</strong> ile ilişkilendirilebilir.
+    </p>
+  </section>
+
+  <section class="card">
+    <h2>Onay ve İmzalar</h2>
+    <div class="sig-area">
+      <div class="sig"><strong>Hazırlayan:</strong><br>IT Güvenlik Uzmanı<br><br><em>İmza / Tarih</em></div>
+      <div class="sig"><strong>Kontrol Eden:</strong><br>İK Temsilcisi<br><br><em>İmza / Tarih</em></div>
+      <div class="sig"><strong>Onaylayan:</strong><br>Bilgi Güvenliği Komitesi Başkanı<br><br><em>İmza / Tarih</em></div>
+    </div>
+  </section>
+
+  <p class="foot">© 2026 Şirket Adı — Güvenlik Farkındalık Programı • İletişim: itdestek@ornek.com</p>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
